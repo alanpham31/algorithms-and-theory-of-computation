@@ -1,0 +1,41 @@
+{
+  "name": "a^n b^n Recognizer",
+  "desc": "Accepts strings with equal numbers of a's followed by equal numbers of b's: {a^n b^n | n >= 0}",
+  
+  "states": ["q0", "q1", "q2", "q3", "q4", "qacc", "qrej"],
+  "sigma": ["a", "b"],
+  "gamma": ["a", "b", "x", "y", "*", "_"],
+  "blank": "_",
+  "start": "q0",
+  "accept": "qacc",
+  "reject": "qrej",
+  
+  "delta": [
+    {"state":"q0", "read":"a", "write":"*", "move":"R",  "next":"q1"},
+    {"state":"q0", "read":"_", "write":"_", "move":"L",  "next":"qacc"},
+    {"state":"q0", "read":"b", "write":"b", "move":"L",  "next":"qrej"},
+
+    {"state":"q1", "read":"a", "write":"a", "move":"R",  "next":"q1"},
+    {"state":"q1", "read":"b", "write":"b", "move":"R",  "next":"q1"},
+    {"state":"q1", "read":"y", "write":"y", "move":"R",  "next":"q1"},
+    {"state":"q1", "read":"_", "write":"_", "move":"L",  "next":"q2"},
+
+    {"state":"q2", "read":"a", "write":"a", "move":"L",  "next":"qrej"},
+    {"state":"q2", "read":"x", "write":"x", "move":"L",  "next":"qrej"},
+    {"state":"q2", "read":"*", "write":"*", "move":"L",  "next":"qrej"},
+    {"state":"q2", "read":"_", "write":"_", "move":"L",  "next":"qrej"},
+    {"state":"q2", "read":"b", "write":"y", "move":"L",  "next":"q3"},
+    {"state":"q2", "read":"y", "write":"y", "move":"L",  "next":"q2"},
+
+    {"state":"q3", "read":"*", "write":"*", "move":"R",  "next":"q4"},
+    {"state":"q3", "read":"x", "write":"x", "move":"R",  "next":"q4"},
+    {"state":"q3", "read":"a", "write":"a", "move":"L",  "next":"q3"},
+    {"state":"q3", "read":"b", "write":"b", "move":"L",  "next":"q3"},
+    {"state":"q3", "read":"y", "write":"y", "move":"L",  "next":"q3"},
+
+    {"state":"q4", "read":"a", "write":"x", "move":"R",  "next":"q1"},
+    {"state":"q4", "read":"b", "write":"b", "move":"R",  "next":"qrej"},
+    {"state":"q4", "read":"y", "write":"y", "move":"R",  "next":"q4"},
+    {"state":"q4", "read":"_", "write":"_", "move":"L",  "next":"qacc"}
+  ]
+}

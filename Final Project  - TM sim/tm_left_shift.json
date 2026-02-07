@@ -1,0 +1,35 @@
+{
+  "name": "Left Shift",
+  "desc": "Removes leading 'x' and shifts binary string left",
+  "states": ["q0", "q_read", "q_write_0", "q_write_1", "q_skip", "q_erase_last", "qacc", "qrej"],
+  "sigma": ["0", "1", "x"],
+  "gamma": ["0", "1", "x", "_"],
+  "blank": "_",
+  "start": "q0",
+  "accept": "qacc",
+  "reject": "qrej",
+  "delta": [
+    {"state": "q0", "read": "x", "write": "x", "move": "R", "next": "q_read"},
+    {"state": "q0", "read": "0", "write": "0", "move": "R", "next": "qacc"},
+    {"state": "q0", "read": "1", "write": "1", "move": "R", "next": "qacc"},
+    
+    {"state": "q_read", "read": "0", "write": "0", "move": "L", "next": "q_write_0"},
+    {"state": "q_read", "read": "1", "write": "1", "move": "L", "next": "q_write_1"},
+    {"state": "q_read", "read": "_", "write": "_", "move": "L", "next": "q_erase_last"},
+
+    {"state": "q_write_0", "read": "x", "write": "0", "move": "R", "next": "q_skip"},
+    {"state": "q_write_0", "read": "0", "write": "0", "move": "R", "next": "q_skip"},
+    {"state": "q_write_0", "read": "1", "write": "0", "move": "R", "next": "q_skip"},
+
+    {"state": "q_write_1", "read": "x", "write": "1", "move": "R", "next": "q_skip"},
+    {"state": "q_write_1", "read": "0", "write": "1", "move": "R", "next": "q_skip"},
+    {"state": "q_write_1", "read": "1", "write": "1", "move": "R", "next": "q_skip"},
+
+    {"state": "q_skip", "read": "0", "write": "0", "move": "R", "next": "q_read"},
+    {"state": "q_skip", "read": "1", "write": "1", "move": "R", "next": "q_read"},
+    {"state": "q_skip", "read": "_", "write": "_", "move": "L", "next": "q_erase_last"},
+
+    {"state": "q_erase_last", "read": "0", "write": "_", "move": "R", "next": "qacc"},
+    {"state": "q_erase_last", "read": "1", "write": "_", "move": "R", "next": "qacc"}
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "name": "Equal Strings Separated by #",
+  "desc": "Recognizes the language {w#w | w in {0,1}*} - strings with identical parts separated by #",
+  
+  "states": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "qaccept", "qreject"],
+  "sigma": ["0", "1", "#"],
+  "gamma": ["0", "1", "#", "x", "_"],
+  "blank": "_",
+  "start": "q1",
+  "accept": "qaccept",
+  "reject": "qreject",
+  
+  "delta": [
+    {"state": "q1", "read": "0", "next": "q2", "write": "x", "move": "R"},
+    {"state": "q1", "read": "1", "next": "q3", "write": "x", "move": "R"},
+    {"state": "q1", "read": "#", "next": "q8", "write": "#", "move": "R"},
+    {"state": "q1", "read": "x", "next": "qreject", "write": "x", "move": "R"},
+    {"state": "q1", "read": "_", "next": "qreject", "write": "_", "move": "R"},
+    
+    {"state": "q2", "read": "0", "next": "q2", "write": "0", "move": "R"},
+    {"state": "q2", "read": "1", "next": "q2", "write": "1", "move": "R"},
+    {"state": "q2", "read": "#", "next": "q4", "write": "#", "move": "R"},
+    {"state": "q2", "read": "x", "next": "qreject", "write": "x", "move": "R"},
+    {"state": "q2", "read": "_", "next": "qreject", "write": "_", "move": "R"},
+    
+    {"state": "q3", "read": "0", "next": "q3", "write": "0", "move": "R"},
+    {"state": "q3", "read": "1", "next": "q3", "write": "1", "move": "R"},
+    {"state": "q3", "read": "#", "next": "q5", "write": "#", "move": "R"},
+    {"state": "q3", "read": "x", "next": "qreject", "write": "x", "move": "R"},
+    {"state": "q3", "read": "_", "next": "qreject", "write": "_", "move": "R"},
+    
+    {"state": "q4", "read": "x", "next": "q4", "write": "x", "move": "R"},
+    {"state": "q4", "read": "0", "next": "q6", "write": "x", "move": "L"},
+    {"state": "q4", "read": "1", "next": "qreject", "write": "1", "move": "R"},
+    {"state": "q4", "read": "#", "next": "qreject", "write": "#", "move": "R"},
+    {"state": "q4", "read": "_", "next": "qreject", "write": "_", "move": "R"},
+    
+    {"state": "q5", "read": "x", "next": "q5", "write": "x", "move": "R"},
+    {"state": "q5", "read": "1", "next": "q6", "write": "x", "move": "L"},
+    {"state": "q5", "read": "0", "next": "qreject", "write": "0", "move": "R"},
+    {"state": "q5", "read": "#", "next": "qreject", "write": "#", "move": "R"},
+    {"state": "q5", "read": "_", "next": "qreject", "write": "_", "move": "R"},
+    
+    {"state": "q6", "read": "0", "next": "q6", "write": "0", "move": "L"},
+    {"state": "q6", "read": "1", "next": "q6", "write": "1", "move": "L"},
+    {"state": "q6", "read": "x", "next": "q6", "write": "x", "move": "L"},
+    {"state": "q6", "read": "#", "next": "q7", "write": "#", "move": "L"},
+    {"state": "q6", "read": "_", "next": "qreject", "write": "_", "move": "L"},
+    
+    {"state": "q7", "read": "0", "next": "q7", "write": "0", "move": "L"},
+    {"state": "q7", "read": "1", "next": "q7", "write": "1", "move": "L"},
+    {"state": "q7", "read": "x", "next": "q1", "write": "x", "move": "R"},
+    {"state": "q7", "read": "#", "next": "qreject", "write": "#", "move": "L"},
+    {"state": "q7", "read": "_", "next": "qreject", "write": "_", "move": "L"},
+    
+    {"state": "q8", "read": "x", "next": "q8", "write": "x", "move": "R"},
+    {"state": "q8", "read": "_", "next": "qaccept", "write": "_", "move": "R"},
+    {"state": "q8", "read": "0", "next": "qreject", "write": "0", "move": "R"},
+    {"state": "q8", "read": "1", "next": "qreject", "write": "1", "move": "R"},
+    {"state": "q8", "read": "#", "next": "qreject", "write": "#", "move": "R"}
+  ]
+}

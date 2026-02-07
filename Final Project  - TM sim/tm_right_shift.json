@@ -1,0 +1,24 @@
+{
+    "name": "Right Shift",
+    "desc": "shifts binary string one position right, inserting 'x' at the start",
+    "states": ["q0", "q_hold_0", "q_hold_1", "qrej"],
+    "sigma": ["0", "1"],
+    "gamma": ["0", "1", "x", "_"],
+    "blank": "_",
+    "start": "q0",
+    "accept": "qacc",
+    "reject": "qrej",
+    "delta": [
+        {"state": "q0", "read": "0", "write": "x", "move": "R", "next": "q_hold_0"},
+        {"state": "q0", "read": "1", "write": "x", "move": "R", "next": "q_hold_1"},
+        {"state": "q0", "read": "_", "write": "x", "move": "R", "next": "qacc"},
+
+        {"state": "q_hold_0", "read": "0", "write": "0", "move": "R", "next": "q_hold_0"},
+        {"state": "q_hold_0", "read": "1", "write": "0", "move": "R", "next": "q_hold_1"},
+        {"state": "q_hold_0", "read": "_", "write": "0", "move": "R", "next": "qacc"},
+
+        {"state": "q_hold_1", "read": "0", "write": "1", "move": "R", "next": "q_hold_0"},
+        {"state": "q_hold_1", "read": "1", "write": "1", "move": "R", "next": "q_hold_1"},
+        {"state": "q_hold_1", "read": "_", "write": "1", "move": "R", "next": "qacc"}
+  ]
+}

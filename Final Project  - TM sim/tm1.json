@@ -1,0 +1,34 @@
+{
+  "name": "Power of 2 Recognizer",
+  "desc": "Recognizes strings of 0s whose length is a power of 2: {0^(2^n) | n >= 0}",
+  
+  "states": ["q1", "q2", "q3", "q4", "q5", "qaccept", "qreject"],
+  "sigma": ["0"],
+  "gamma": ["0", "x", "_"],
+  "blank": "_",
+  "start": "q1",
+  "accept": "qaccept",
+  "reject": "qreject",
+  
+  "delta": [
+    {"state": "q1", "read": "_", "next": "qreject", "write": "_", "move": "R"},
+    {"state": "q1", "read": "x", "next": "qreject", "write": "x", "move": "R"},
+    {"state": "q1", "read": "0", "next": "q2",      "write": "_", "move": "R"},
+    
+    {"state": "q2", "read": "x", "next": "q2",      "write": "x", "move": "R"},
+    {"state": "q2", "read": "0", "next": "q3",      "write": "x", "move": "R"},
+    {"state": "q2", "read": "_", "next": "qaccept", "write": "_", "move": "R"},
+    
+    {"state": "q3", "read": "x", "next": "q3",      "write": "x", "move": "R"},
+    {"state": "q3", "read": "0", "next": "q4",      "write": "0", "move": "R"},
+    {"state": "q3", "read": "_", "next": "q5",      "write": "_", "move": "L"},
+    
+    {"state": "q4", "read": "x", "next": "q4",      "write": "x", "move": "R"},
+    {"state": "q4", "read": "0", "next": "q3",      "write": "x", "move": "R"},
+    {"state": "q4", "read": "_", "next": "qreject", "write": "_", "move": "R"},
+    
+    {"state": "q5", "read": "0", "next": "q5",      "write": "0", "move": "L"},
+    {"state": "q5", "read": "x", "next": "q5",      "write": "x", "move": "L"},
+    {"state": "q5", "read": "_", "next": "q2",      "write": "_", "move": "R"}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "add one",
+  "desc": "adds 1 to binary number prefixed with x",
+  "states": ["q0", "q_go_end", "q_add", "q_back", "qacc", "qrej"],
+  "sigma": ["0", "1", "x"],
+  "gamma": ["0", "1", "x", "_"],
+  "blank": "_",
+  "start": "q0",
+  "accept": "qacc",
+  "reject": "qrej",
+  "delta": [
+    {"state": "q0", "read": "x", "write": "x", "move": "R", "next": "q_go_end"},
+    
+    {"state": "q_go_end", "read": "0", "write": "0", "move": "R", "next": "q_go_end"},
+    {"state": "q_go_end", "read": "1", "write": "1", "move": "R", "next": "q_go_end"},
+    {"state": "q_go_end", "read": "_", "write": "_", "move": "L", "next": "q_add"},
+
+    {"state": "q_add", "read": "0", "write": "1", "move": "L", "next": "q_back"},
+    {"state": "q_add", "read": "1", "write": "0", "move": "L", "next": "q_add"},
+    {"state": "q_add", "read": "x", "write": "1", "move": "L", "next": "qacc"},
+
+    {"state": "q_back", "read": "0", "write": "0", "move": "L", "next": "q_back"},
+    {"state": "q_back", "read": "1", "write": "1", "move": "L", "next": "q_back"},
+    {"state": "q_back", "read": "x", "write": "x", "move": "R", "next": "qacc"}
+  ]
+}

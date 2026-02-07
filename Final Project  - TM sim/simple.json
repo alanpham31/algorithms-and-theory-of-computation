@@ -1,0 +1,18 @@
+{
+  "name": "simple test name",
+  "desc": "simple test desc", 
+  
+  "states": ["q0", "qacc", "qrej"],
+  "sigma": ["0"],
+  "gamma": ["0", "_", "x"],
+  "blank": "_",
+  "start": "q0",
+  "accept": "qacc",
+  "reject": "qrej",
+  
+  "delta": [
+    {"state": "q0", "read": "_", "write":"_", "move":"R", "next":"qacc"},
+    {"state": "q0", "read": "0", "write":"0", "move":"R", "next":"qacc"},
+    {"state": "q0", "read": "x", "write":"x", "move":"L", "next":"qrej"}
+  ]
+}

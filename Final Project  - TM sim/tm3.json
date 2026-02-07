@@ -1,0 +1,22 @@
+{
+  "name": "Even Number of 1s",
+  "desc": "Accepts strings over {0,1} that contain an even number of 1s (including zero 1s)",
+  
+  "states": ["q_even", "q_odd", "qaccept", "qreject"],
+  "sigma": ["0", "1"],
+  "gamma": ["0", "1", "_"],
+  "blank": "_",
+  "start": "q_even",
+  "accept": "qaccept",
+  "reject": "qreject",
+  
+  "delta": [
+    {"state": "q_even", "read": "0", "next": "q_even", "write": "0", "move": "R"},
+    {"state": "q_even", "read": "1", "next": "q_odd", "write": "1", "move": "R"},
+    {"state": "q_even", "read": "_", "next": "qaccept", "write": "_", "move": "R"},
+    
+    {"state": "q_odd", "read": "0", "next": "q_odd", "write": "0", "move": "R"},
+    {"state": "q_odd", "read": "1", "next": "q_even", "write": "1", "move": "R"},
+    {"state": "q_odd", "read": "_", "next": "qreject", "write": "_", "move": "R"}
+  ]
+}
